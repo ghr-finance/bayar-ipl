@@ -1,0 +1,164 @@
+@use '../styles/variables' as var;
+@use '../styles/mixins' as mix;
+@use '../styles/utilities' as utils;
+
+:root {
+  --primary: #{var.$primary};
+  --primary-hover: #{var.$primary-hover};
+  --secondary: #{var.$secondary};
+  --background: #{var.$background};
+  --foreground: #{var.$foreground};
+  --card: #{var.$card};
+  --card-foreground: #{var.$card-foreground};
+  --border: #{var.$border};
+  --input: #{var.$input};
+  --ring: #{var.$ring};
+  --success: #{var.$success};
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --muted: #64748b;
+  --glass-bg: #{var.$glass-bg};
+  --glass-border: #{var.$glass-border};
+}
+
+[data-theme='dark'] {
+  --primary: #{var.$dark-primary};
+  --primary-hover: #{var.$dark-primary-hover};
+  --secondary: #{var.$dark-secondary};
+  --background: #{var.$dark-background};
+  --foreground: #{var.$dark-foreground};
+  --card: #{var.$dark-card};
+  --card-foreground: #{var.$dark-card-foreground};
+  --border: #{var.$dark-border};
+  --input: #{var.$dark-input};
+  --ring: #{var.$dark-ring};
+  --success: #{var.$dark-success};
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --muted: #94a3b8;
+  --glass-bg: #{var.$dark-glass-bg};
+  --glass-border: #{var.$dark-glass-border};
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  min-height: 100vh;
+  @include mix.transition-standard(background-color);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.glass {
+  @include mix.glassmorphism;
+  border-radius: 1rem;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  @include mix.transition-standard;
+  cursor: pointer;
+  border: none;
+  font-size: 1rem;
+
+  &-primary {
+    background: var(--primary);
+    color: white;
+
+    &:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px var(--ring);
+    }
+  }
+
+  &-glass {
+    @include mix.glassmorphism;
+    color: var(--foreground);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.card {
+  @include mix.card-style;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}

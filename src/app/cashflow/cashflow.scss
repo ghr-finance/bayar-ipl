@@ -1,0 +1,378 @@
+@use '../../styles/variables' as var;
+@use '../../styles/mixins' as mix;
+
+.cashflow-container {
+    .v-divider {
+        width: 1px;
+        height: 24px;
+        background-color: var.$dash-border;
+        margin: 0 0.5rem;
+    }
+
+    .date-filter-pill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 8px;
+        height: 42px;
+        background-color: white;
+        border-radius: 12px;
+        border: 1px solid var.$dash-border;
+        font-size: 0.875rem;
+        font-weight: 600;
+        @include mix.transition-standard;
+
+        &:hover {
+            border-color: var.$dash-accent;
+            background-color: #f8fafc;
+        }
+
+        .month-nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: none;
+            background-color: transparent;
+            color: var.$dash-text-secondary;
+            cursor: pointer;
+            @include mix.transition-standard;
+
+            &:hover {
+                background-color: #f1f5f9;
+                color: var.$dash-accent;
+            }
+
+            &:active {
+                transform: scale(0.95);
+            }
+        }
+
+        .month-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var.$dash-text-secondary;
+            width: 150px;
+            text-align: center;
+        }
+    }
+}
+
+.metrics-row {
+    margin-bottom: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+
+    .metric-card {
+        padding: 1.5rem;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+
+        .metric-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            @include mix.flex-center;
+            flex-shrink: 0;
+
+            &.income {
+                background-color: #f0fdf4;
+                color: #22c55e;
+            }
+
+            &.expense {
+                background-color: #fef2f2;
+                color: #ef4444;
+            }
+
+            &.balance {
+                background-color: #eff6ff;
+                color: #3b82f6;
+            }
+        }
+
+        .metric-details {
+            .card-label {
+                font-size: 0.8125rem;
+                color: var.$dash-text-secondary;
+                margin: 0 0 0.25rem 0;
+                font-weight: 500;
+            }
+
+            .metric-value {
+                font-size: 1.5rem;
+                font-weight: 800;
+                color: var.$dash-text-primary;
+                margin: 0;
+            }
+
+            .metric-sub {
+                font-size: 0.7rem;
+                font-weight: 600;
+
+                &.income {
+                    color: #22c55e;
+                }
+
+                &.expense {
+                    color: #ef4444;
+                }
+
+                &.balance {
+                    color: #3b82f6;
+                }
+            }
+        }
+    }
+}
+
+.cashflow-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr;
+    gap: 1.5rem;
+    align-items: start;
+
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Charts & Lists */
+.card-header-with-legend {
+    @include mix.flex-between;
+    margin-bottom: 2rem;
+
+    .card-title-group {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .chart-legend {
+        display: flex;
+        gap: 1.5rem;
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.75rem;
+            color: var.$dash-text-muted;
+
+            .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+
+                &.income {
+                    background-color: var.$dash-accent;
+                }
+
+                &.expense {
+                    background-color: #e2e8f0;
+                }
+            }
+        }
+    }
+}
+
+.mini-chart-container {
+    height: 180px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 0.5rem;
+
+    .chart-bar-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        height: 100%;
+
+        .bars {
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            width: 100%;
+            justify-content: center;
+
+            .bar {
+                width: 12px;
+                border-radius: 4px 4px 0 0;
+                @include mix.transition-standard;
+
+                &.income {
+                    background-color: var.$dash-accent;
+                }
+
+                &.expense {
+                    background-color: #e2e8f0;
+                }
+            }
+        }
+
+        .bar-label {
+            font-size: 0.7rem;
+            color: var.$dash-text-muted;
+            font-weight: 500;
+
+            &.active {
+                color: var.$dash-text-primary;
+                font-weight: 700;
+            }
+        }
+    }
+}
+
+.transaction-list-recent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .transaction-mini-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem;
+        background-color: #f8fafc;
+        border-radius: 0.75rem;
+        border: 1px solid transparent;
+        @include mix.transition-standard;
+
+        &.highlight {
+            background-color: #fdf8ff;
+            border-color: #e9d5ff;
+        }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+
+            .type-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                @include mix.flex-center;
+
+                &.income {
+                    background-color: #f0fdf4;
+                    color: #22c55e;
+                }
+
+                &.expense {
+                    background-color: #fef2f2;
+                    color: #ef4444;
+                }
+            }
+
+            .info {
+                .title {
+                    font-weight: 600;
+                    font-size: 0.8125rem;
+                    margin: 0;
+                    color: var.$dash-text-primary;
+                }
+
+                .meta {
+                    font-size: 0.7rem;
+                    color: var.$dash-text-muted;
+                    margin: 0;
+                }
+            }
+        }
+
+        .item-amount {
+            font-weight: 700;
+            font-size: 0.875rem;
+
+            &.income {
+                color: #22c55e;
+            }
+
+            &.expense {
+                color: var.$dash-text-primary;
+            }
+        }
+    }
+}
+
+/* Right Column Allocation */
+.allocation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    .allocation-item {
+        .item-label-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+
+            span:first-child {
+                font-weight: 600;
+            }
+
+            span:last-child {
+                font-weight: 700;
+            }
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+
+            .progress-fill {
+                height: 100%;
+                border-radius: 10px;
+                background-color: #cbd5e1;
+
+                &.primary {
+                    background-color: var.$dash-accent;
+                }
+
+                &.secondary {
+                    background-color: #a78bfa;
+                }
+            }
+        }
+    }
+}
+
+.operational-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8125rem;
+
+        .label {
+            color: var.$dash-text-secondary;
+        }
+
+        .value {
+            font-weight: 700;
+
+            &.surplus {
+                color: #22c55e;
+            }
+
+            &.deficit {
+                color: #ef4444;
+            }
+        }
+    }
+}

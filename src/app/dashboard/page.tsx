@@ -1,294 +1,426 @@
 "use client";
 
 import React, { useState } from "react";
-import "./dashboard.css";
+import { useRouter } from "next/navigation";
+import "./dashboard.scss";
 import {
     LayoutDashboard,
-    Calendar,
-    BarChart3,
-    Settings,
+    Users,
+    TrendingUp,
+    Wallet,
+    PieChart,
+    BookOpen,
+    HelpCircle,
     Search,
-    Moon,
-    LogOut,
     Bell,
-    MoreVertical,
+    Settings,
     User,
     Plus,
-    ChevronDown
+    CreditCard,
+    Send,
+    RotateCcw,
+    History,
+    MoreHorizontal,
+    ChevronDown,
+    Edit,
+    TrendingDown,
+    Target,
+    BarChart3,
+    ArrowUpRight,
+    ArrowDownRight,
+    Scale,
+    AlertCircle,
+    Zap,
+    X,
+    ClipboardList,
+    FileText
 } from "lucide-react";
 
 export default function Dashboard() {
+    const router = useRouter();
+    const [selectedPeriod, setSelectedPeriod] = useState("7d");
+
     return (
         <div className="dashboard-container">
-            {/* Sidebar */}
+            {/* Enhanced Sidebar with Labels */}
             <aside className="dash-sidebar">
-                <div className="sidebar-logo">
-                    <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
-                        <LayoutDashboard className="text-white w-6 h-6" />
-                    </div>
+                <div className="sidebar-brand">
+                    <h2>ACRU</h2>
                 </div>
 
                 <nav className="sidebar-nav">
-                    <div className="nav-item active"><LayoutDashboard /></div>
-                    <div className="nav-item"><Calendar /></div>
-                    <div className="nav-item"><BarChart3 /></div>
-                    <div className="nav-item"><Settings /></div>
+                    <div className="nav-item active">
+                        <LayoutDashboard size={20} />
+                        <span>Dashboard</span>
+                    </div>
+                    <div className="nav-item">
+                        <Users size={20} />
+                        <span>Accounts</span>
+                    </div>
+                    <div className="nav-item has-submenu">
+                        <TrendingUp size={20} />
+                        <span>Transactions</span>
+                        <ChevronDown size={14} className="submenu-icon" />
+                    </div>
+                    <div className="nav-submenu">
+                        <div className="nav-subitem" onClick={() => router.push('/transactions/history')} style={{ cursor: 'pointer' }}>History</div>
+                        <div className="nav-subitem">Integration</div>
+                        <div className="nav-subitem">Reports</div>
+                    </div>
+                    <div className="nav-item">
+                        <Wallet size={20} />
+                        <span>Cash flow</span>
+                    </div>
+                    <div className="nav-item">
+                        <PieChart size={20} />
+                        <span>Budget</span>
+                    </div>
+                    <div className="nav-item" onClick={() => router.push('/categories')} style={{ cursor: 'pointer' }}>
+                        <Settings size={20} />
+                        <span>Investments</span>
+                    </div>
                 </nav>
 
                 <div className="sidebar-footer">
-                    <div className="avatar">
-                        <User className="w-full h-full p-2 text-white bg-white/20" />
+                    <div className="nav-item">
+                        <BookOpen size={20} />
+                        <span>Learning center</span>
                     </div>
-                    <div className="nav-item"><Plus /></div>
-                    <div className="nav-item"><LogOut /></div>
+                    <div className="nav-item">
+                        <HelpCircle size={20} />
+                        <span>Support</span>
+                    </div>
+                    <div className="sidebar-collapse">
+                        <ChevronDown size={16} />
+                        <span>Collapse sidebar</span>
+                    </div>
                 </div>
             </aside>
 
             {/* Main Content */}
             <main className="dash-main">
+                {/* Top Header */}
                 <header className="dash-header">
                     <div className="search-container">
-                        <Search className="search-icon w-5 h-5" />
-                        <input type="text" placeholder="Cari warga, blok..." className="search-input" />
+                        <Search className="search-icon" size={18} />
+                        <input type="text" placeholder="Quick search" className="search-input" />
                     </div>
 
-                    <div className="flex items-center gap-6">
-                        <Moon className="w-5 h-5 cursor-pointer text-slate-400" />
-                        <Bell className="w-5 h-5 cursor-pointer text-slate-400" />
+                    <div className="header-actions">
+                        <button className="icon-btn">
+                            <Bell size={20} />
+                        </button>
+                        <button className="icon-btn">
+                            <Settings size={20} />
+                        </button>
                     </div>
                 </header>
 
-                <div className="header-title-row">
-                    <div>
-                        <h1>Dasbor</h1>
-                    </div>
-                    <div className="date-display">
-                        <Calendar className="w-4 h-4" />
-                        Senin, 02.02.2026
-                    </div>
-                </div>
-
-                {/* Stats Grid */}
-                <div className="stats-grid">
-                    <div className="dash-card main-balance-card">
-                        <p className="stat-label">Saldo Akhir</p>
-                        <div className="stat-value big-value">Rp 142.500.000</div>
-                        <div className="flex items-center gap-2 mt-4">
-                            <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
-                                <Plus className="text-emerald-600 w-5 h-5" />
-                            </div>
-                            <div>
-                                <p className="text-[10px] text-slate-400 font-bold">VS BULAN LALU</p>
-                                <p className="text-xs font-bold text-emerald-600">+12% (Rp 15.2M)</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="mini-stats-col">
-                        <div className="dash-card mini-stat-card income">
-                            <p className="stat-label">Pemasukan</p>
-                            <div className="stat-value-row">
-                                <span className="stat-value sm">Rp 45.2M</span>
-                                <span className="stat-trend trend-up">^ 8%</span>
-                            </div>
-                        </div>
-                        <div className="dash-card mini-stat-card expense">
-                            <p className="stat-label">Pengeluaran</p>
-                            <div className="stat-value-row">
-                                <span className="stat-value sm">Rp 12.8M</span>
-                                <span className="stat-trend trend-down">v 2%</span>
-                            </div>
-                        </div>
-                        <div className="dash-card mini-stat-card difference">
-                            <p className="stat-label">Selisih</p>
-                            <div className="stat-value-row">
-                                <span className="stat-value sm">Rp 32.4M</span>
-                                <span className="stat-trend trend-up">Bersih</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="dash-card analytics-card">
-                        <div className="analytics-header">
-                            <div>
-                                <h3 className="font-bold">Koleksi & Keuangan</h3>
-                                <p className="text-[10px] text-slate-400">Pemasukan vs Pengeluaran Bulanan</p>
-                            </div>
-                            <ModernDateFilter />
-                        </div>
-                        <div className="chart-placeholder flex flex-col justify-end gap-2">
-                            <div className="flex items-end gap-3 h-[100px] mb-2">
-                                {/* Simple Bar Chart for Income/Expense */}
-                                {[40, 60, 45, 75, 55].map((h, i) => (
-                                    <div key={i} className="flex-grow flex items-end gap-1 group">
-                                        <div className="w-full bg-emerald-400 rounded-t-sm" style={{ height: `${h}%` }}></div>
-                                        <div className="w-full bg-slate-200 rounded-t-sm" style={{ height: `${h * 0.4}%` }}></div>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="flex justify-between items-center pt-2 border-t border-slate-50">
-                                <div className="flex gap-4">
-                                    <div className="flex items-center gap-2 text-[10px] font-bold">
-                                        <span className="w-2 h-2 rounded-full bg-emerald-400"></span> Masuk
-                                    </div>
-                                    <div className="flex items-center gap-2 text-[10px] font-bold">
-                                        <span className="w-2 h-2 rounded-full bg-slate-200"></span> Keluar
-                                    </div>
+                {/* Main Grid Layout */}
+                <div className="dashboard-grid">
+                    {/* Left Column */}
+                    <div className="left-column">
+                        {/* Row 1: Total Transactions for 2026 */}
+                        <div className="metrics-row highlight-metrics">
+                            <div className="dash-card metric-card income">
+                                <div className="metric-icon"><ArrowUpRight size={24} /></div>
+                                <div className="metric-details">
+                                    <p className="card-label">Total Income</p>
+                                    <h2 className="metric-value">$85,450</h2>
                                 </div>
-                                <div className="flex items-center gap-2">
-                                    <span className="text-[10px] text-slate-400 font-bold">TINGKAT BAYAR IPL:</span>
-                                    <span className="text-xs font-bold text-emerald-600">88%</span>
+                            </div>
+                            <div className="dash-card metric-card expense">
+                                <div className="metric-icon"><ArrowDownRight size={24} /></div>
+                                <div className="metric-details">
+                                    <p className="card-label">Total Expenses</p>
+                                    <h2 className="metric-value">$42,300</h2>
+                                </div>
+                            </div>
+                            <div className="dash-card metric-card balance">
+                                <div className="metric-icon"><Wallet size={24} /></div>
+                                <div className="metric-details">
+                                    <p className="card-label">Total Cash Balance</p>
+                                    <h2 className="metric-value">$43,150</h2>
                                 </div>
                             </div>
                         </div>
+
+                        {/* Row 2: Transactions for this Month */}
+                        <div className="metrics-row secondary-metrics">
+                            <div className="dash-card metric-card net">
+                                <div className="metric-details">
+                                    <p className="card-label">Income - Expenses</p>
+                                    <h3 className="metric-value">$3,150</h3>
+                                    <span className="metric-subtext">Net gain this month</span>
+                                </div>
+                            </div>
+                            <div className="dash-card metric-card arrears">
+                                <div className="metric-details">
+                                    <p className="card-label">Total Arrears (IPL)</p>
+                                    <h3 className="metric-value">$1,200</h3>
+                                    <span className="metric-subtext warning">12 units outstanding</span>
+                                </div>
+                            </div>
+                            <div className="dash-card metric-card largest-expense">
+                                <div className="metric-details">
+                                    <p className="card-label">Largest Non-Salary Expense</p>
+                                    <h3 className="metric-value">$850</h3>
+                                    <span className="metric-subtext">Facility Repairs (Roof)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Split Lists for Mandatory & Other Expenditures */}
+                        <div className="expenditure-lists-row">
+                            <div className="dash-card expenditure-list-card">
+                                <div className="card-header-row">
+                                    <Zap size={18} className="text-amber-500" />
+                                    <p className="card-title">Mandatory Expenses</p>
+                                </div>
+                                <div className="expense-items">
+                                    <div className="expense-item-row">
+                                        <span>1. Salary</span>
+                                        <span className="amount">$12,000</span>
+                                    </div>
+                                    <div className="expense-item-row">
+                                        <span>2. Electricity</span>
+                                        <span className="amount">$1,200</span>
+                                    </div>
+                                    <div className="expense-item-row">
+                                        <span>3. Pantry</span>
+                                        <span className="amount">$450</span>
+                                    </div>
+                                    <div className="expense-item-row">
+                                        <span>4. Routine Operations</span>
+                                        <span className="amount">$800</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="dash-card expenditure-list-card">
+                                <div className="card-header-row">
+                                    <Scale size={18} className="text-blue-500" />
+                                    <p className="card-title">Expenditures</p>
+                                </div>
+                                <div className="expense-items">
+                                    <div className="expense-item-row">
+                                        <span>1. Facility Repairs</span>
+                                        <span className="amount">$2,300</span>
+                                    </div>
+                                    <div className="expense-item-row">
+                                        <span>2. Community Activities</span>
+                                        <span className="amount">$1,100</span>
+                                    </div>
+                                    <div className="expense-item-row">
+                                        <span>3. Social Assistance</span>
+                                        <span className="amount">$500</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Income Form */}
+                        <div className="dash-card income-form-card">
+                            <div className="card-header-row">
+                                <div className="title-group">
+                                    <TrendingUp size={20} className="text-green-500" />
+                                    <p className="card-title">Record Income</p>
+                                </div>
+                            </div>
+                            <form className="income-form">
+                                <div className="form-grid">
+                                    <div className="form-group">
+                                        <label>Income Name</label>
+                                        <input type="text" placeholder="e.g., Monthly IPL - Block A" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Income Category</label>
+                                        <select>
+                                            <option>Regular Income (IPL)</option>
+                                            <option>Donations</option>
+                                            <option>Activity Fees</option>
+                                            <option>Neighborhood Association Fees</option>
+                                            <option>Debt Settlement</option>
+                                            <option>Payment of Arrears</option>
+                                        </select>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Amount ($)</label>
+                                        <input type="number" placeholder="0.00" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Date</label>
+                                        <input type="date" />
+                                    </div>
+                                    <div className="form-group full-width">
+                                        <label>Description</label>
+                                        <textarea placeholder="Details about this income..."></textarea>
+                                    </div>
+                                </div>
+                                <button type="submit" className="submit-btn income-btn">
+                                    <Plus size={18} />
+                                    Record Income
+                                </button>
+                            </form>
+                        </div>
+
+                        {/* Expenditure Form */}
+                        <div className="dash-card expenditure-form-card">
+                            <div className="card-header-row">
+                                <div className="title-group">
+                                    <TrendingDown size={20} className="text-red-500" />
+                                    <p className="card-title">Record Expenditure</p>
+                                </div>
+                            </div>
+                            <form className="expenditure-form">
+                                <div className="form-grid">
+                                    <div className="form-group">
+                                        <label>Expense Name</label>
+                                        <input type="text" placeholder="e.g., Roof Repair" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Category</label>
+                                        <select>
+                                            <option>Mandatory Expense</option>
+                                            <option>Expenditure</option>
+                                        </select>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Type</label>
+                                        <select>
+                                            <option>Salary</option>
+                                            <option>Electricity</option>
+                                            <option>Pantry</option>
+                                            <option>Routine Operations</option>
+                                            <option>Facility Repairs</option>
+                                            <option>Community Activities</option>
+                                            <option>Social Assistance</option>
+                                        </select>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Amount ($)</label>
+                                        <input type="number" placeholder="0.00" />
+                                    </div>
+                                    <div className="form-group full-width">
+                                        <label>Description</label>
+                                        <textarea placeholder="Details about this expenditure..."></textarea>
+                                    </div>
+                                </div>
+                                <button type="submit" className="submit-btn highlight">
+                                    <Plus size={18} />
+                                    Record Expense
+                                </button>
+                            </form>
+                        </div>
                     </div>
-                </div>
 
-                {/* Bottom Split Grid */}
-                <div className="content-grid-bottom">
-                    <section>
-                        <div className="section-header">
-                            <h2 className="section-title">Jadwal</h2>
-                        </div>
-                        <div className="list-container">
-                            <EventItem
-                                title="Pemeliharaan Taman"
-                                time="08:30 - 10:50"
-                                active={true}
-                            />
-                            <EventItem
-                                title="Briefing Keamanan"
-                                time="20:00 - 21:30"
-                                active={false}
-                            />
-                        </div>
-                    </section>
+                    {/* Right Column */}
+                    <div className="right-column">
+                        {/* Cashflow Chart */}
+                        <div className="dash-card cashflow-card">
+                            <div className="card-header-row">
+                                <div className="card-title-with-icon">
+                                    <BarChart3 size={20} className="cashflow-icon" />
+                                    <p className="card-title">Cashflow</p>
+                                </div>
+                                <div className="cashflow-controls">
+                                    <div className="chart-legend-row">
+                                        <div className="legend-item">
+                                            <span className="legend-dot income-primary"></span>
+                                            <span>Income</span>
+                                        </div>
+                                        <div className="legend-item">
+                                            <span className="legend-dot expenses-secondary"></span>
+                                            <span>Expenses</span>
+                                        </div>
+                                    </div>
+                                    <select className="period-dropdown-sm" defaultValue="Monthly">
+                                        <option value="Daily">Daily</option>
+                                        <option value="Weekly">Weekly</option>
+                                        <option value="Monthly">Monthly</option>
+                                        <option value="Quarterly">Quarterly</option>
+                                        <option value="Yearly">Yearly</option>
+                                    </select>
+                                </div>
+                            </div>
 
-                    <section>
-                        <div className="section-header">
-                            <h2 className="section-title">Pembayaran Terbaru</h2>
-                            <a href="#" className="action-link">Lihat semua &gt;</a>
+                            <div className="cashflow-chart-container">
+                                <div className="month-bars">
+                                    {[
+                                        { month: 'Jan', income: 30, expense: 20 },
+                                        { month: 'Feb', income: 55, expense: 35 },
+                                        { month: 'Mar', income: 40, expense: 30 },
+                                        { month: 'Apr', income: 35, expense: 25 },
+                                        { month: 'May', income: 75, expense: 45, highlighted: true },
+                                        { month: 'Jun', income: 45, expense: 35 },
+                                        { month: 'July', income: 50, expense: 40 },
+                                        { month: 'Aug', income: 55, expense: 45 },
+                                        { month: 'Sep', income: 60, expense: 50 },
+                                        { month: 'Oct', income: 40, expense: 30 },
+                                        { month: 'Nov', income: 65, expense: 45 },
+                                        { month: 'Dec', income: 35, expense: 25 },
+                                    ].map((data, i) => (
+                                        <div key={data.month} className="month-column">
+                                            <div className="bar-group-stacked">
+                                                <div className={`bar income-bar ${data.highlighted ? 'highlight' : ''}`} style={{ height: `${data.income}%` }}>
+                                                    {data.highlighted && (
+                                                        <div className="chart-tooltip">
+                                                            $1,838.98
+                                                        </div>
+                                                    )}
+                                                    {data.highlighted && <div className="bar-stripe"></div>}
+                                                </div>
+                                                <div className="bar expense-bar" style={{ height: `${data.expense}%` }}></div>
+                                            </div>
+                                            <span className="month-label">{data.month}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
-                        <div className="list-container">
-                            <PatientItem
-                                time="10:00 am"
-                                name="Blok B-12 (Bpk. Adi)"
-                                diagnosis="Iuran: Jan 2026"
-                            />
-                            <PatientItem
-                                time="11:15 am"
-                                name="Blok A-05 (Ibu Lia)"
-                                diagnosis="Keamanan: Feb 2026"
-                                highlighted={true}
-                            />
-                            <PatientItem
-                                time="12:30 am"
-                                name="Blok C-01 (Bpk. Budi)"
-                                diagnosis="Iuran: Jan 2026"
-                            />
-                        </div>
-                    </section>
+
+
+                    </div>
                 </div>
             </main>
         </div>
     );
 }
 
-function ModernDateFilter() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [selectedYear, setSelectedYear] = useState(2026);
-    const [selectedMonth, setSelectedMonth] = useState("Feb");
+function GoalItem({ icon, title, current, target, color }: { icon: string, title: string, current: number, target: number, color: string }) {
+    const percentage = Math.round((current / target) * 100);
 
-    const years = [2025, 2026];
-    const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Ags", "Sep", "Okt", "Nov", "Des"];
+    // Simple number formatter to avoid hydration mismatch
+    const formatNumber = (num: number) => {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    };
 
     return (
-        <div className="relative">
-            <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="modern-filter-trigger"
-            >
-                <span>{selectedMonth} {selectedYear}</span>
-                <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-            </button>
-
-            {isOpen && (
-                <>
-                    <div className="fixed inset-0 z-10" onClick={() => setIsOpen(false)} />
-                    <div
-                        className="modern-filter-dropdown z-20"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        <div className="filter-year-row">
-                            {years.map(y => (
-                                <button
-                                    key={y}
-                                    className={`filter-year-btn ${selectedYear === y ? 'active' : ''}`}
-                                    onClick={() => setSelectedYear(y)}
-                                >
-                                    {y}
-                                </button>
-                            ))}
-                        </div>
-                        <div className="filter-month-grid">
-                            {months.map(m => (
-                                <button
-                                    key={m}
-                                    className={`filter-month-btn ${selectedMonth === m ? 'active' : ''}`}
-                                    onClick={() => {
-                                        setSelectedMonth(m);
-                                        setIsOpen(false);
-                                    }}
-                                >
-                                    {m}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-                </>
-            )}
+        <div className="goal-item">
+            <div className="goal-header">
+                <div className="goal-icon">{icon}</div>
+                <div className="goal-info">
+                    <p className="goal-title">{title}</p>
+                    <p className="goal-progress-text">${formatNumber(current)} / ${formatNumber(target)}</p>
+                </div>
+            </div>
+            <div className="goal-progress-bar">
+                <div className="goal-progress-fill" style={{ width: `${percentage}%`, backgroundColor: color }}></div>
+            </div>
+            <p className="goal-percentage">{percentage}% of target reached</p>
         </div>
     );
 }
 
-function EventItem({ title, time, active }: { title: string, time: string, active: boolean }) {
+function ContactAvatar({ name, initials, color }: { name: string, initials: string, color: string }) {
     return (
-        <div className="event-card">
-            <div className="flex-grow">
-                <h4 className="font-bold text-sm">{title}</h4>
-                <p className="text-xs text-slate-400">{time}</p>
-                <div className="flex -space-x-2 mt-2">
-                    <div className="w-6 h-6 rounded-full bg-slate-200 border border-white"></div>
-                    <div className="w-6 h-6 rounded-full bg-slate-300 border border-white"></div>
-                    <div className="w-6 h-6 rounded-full bg-emerald-500 border border-white flex items-center justify-center text-[8px] text-white">+4</div>
-                </div>
+        <div className="contact-avatar">
+            <div className="contact-circle" style={{ backgroundColor: color }}>
+                {initials}
             </div>
-            <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer">
-                    <Settings size={14} className="text-slate-500" />
-                </div>
-                <div className={`w-10 h-6 rounded-full relative cursor-pointer ${active ? 'bg-emerald-500' : 'bg-slate-200'}`}>
-                    <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${active ? 'left-5' : 'left-1'}`}></div>
-                </div>
-            </div>
+            <p className="contact-name">{name}</p>
         </div>
     );
 }
 
-function PatientItem({ time, name, diagnosis, highlighted }: { time: string, name: string, diagnosis: string, highlighted?: boolean }) {
-    return (
-        <div className="schedule-item">
-            <div className="time-label text-xs">{time}</div>
-            <div className={`patient-info ${highlighted ? 'scale-105 border-2 border-emerald-500 shadow-lg' : ''}`}>
-                <div className="avatar bg-emerald-100 flex items-center justify-center">
-                    <User size={20} className="text-emerald-500" />
-                </div>
-                <div className="info-text">
-                    <h4>{name}</h4>
-                    <p>{diagnosis}</p>
-                </div>
-                <MoreVertical className="ml-auto text-slate-300 cursor-pointer" size={18} />
-            </div>
-        </div>
-    );
-}
+
